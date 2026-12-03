@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tamil Nadu Tour Guide</title>
+  <meta name="description" content="Temples, hill stations, beaches and food across Tamil Nadu, with a quick trip planner and an AI guide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600&family=Tiro+Tamil&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#places">Skip to places</a>
+
+  <header class="hero">
+    <nav class="nav" aria-label="Main">
+      <span class="brand">Tamil Nadu Tour Guide</span>
+      <ul>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#planner">Trip planner</a></li>
+        <li><a href="#food">Food</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-body">
+      <div class="hero-text">
+        <p class="greeting" lang="ta">வணக்கம்</p>
+        <h1>Plan your trip through Tamil Nadu</h1>
+        <p class="lede">From the granite temples of Thanjavur to the tea hills of the Nilgiris and the sunrise at Kanyakumari. Browse places, build a quick itinerary, or ask the AI guide for a full plan.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://partyrock.aws/u/Divyapriya2504/u7sll7KINAG8/Divyapriya-Tamil-Nadu-Tour-Guide-AI" target="_blank" rel="noopener">Open the AI guide</a>
+          <a class="btn ghost" href="#places">Browse places</a>
+        </div>
+      </div>
+
+      <svg class="gopuram" viewBox="0 0 320 360" role="img" aria-label="Temple gateway tower silhouette">
+        <g fill="currentColor">
+          <rect x="20" y="320" width="280" height="24"/>
+          <path d="M40 320 L56 250 H264 L280 320Z"/>
+          <path d="M62 250 L76 196 H244 L258 250Z"/>
+          <path d="M82 196 L94 150 H226 L238 196Z"/>
+          <path d="M100 150 L110 110 H210 L220 150Z"/>
+          <path d="M116 110 L124 78 H196 L204 110Z"/>
+          <path d="M130 78 L138 54 H182 L190 78Z"/>
+          <path d="M148 54 Q160 6 172 54Z"/>
+          <rect x="157" y="0" width="6" height="16"/>
+        </g>
+        <g fill="var(--hero-ink)">
+          <rect x="140" y="270" width="40" height="50" rx="20" ry="20"/>
+          <rect x="100" y="262" width="12" height="20" rx="6"/>
+          <rect x="208" y="262" width="12" height="20" rx="6"/>
+          <rect x="128" y="208" width="12" height="22" rx="6"/>
+          <rect x="180" y="208" width="12" height="22" rx="6"/>
+          <rect x="154" y="160" width="12" height="20" rx="6"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section id="places" class="section">
+      <h2>Places worth the journey</h2>
+      <p class="section-note">Pick a type to narrow the list. Each place shows the nearest city and the months that suit it best.</p>
+
+      <div class="filters" role="group" aria-label="Filter places by type">
+        <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="temple" aria-pressed="false">Temples</button>
+        <button class="chip" data-filter="hill" aria-pressed="false">Hill stations</button>
+        <button class="chip" data-filter="beach" aria-pressed="false">Beaches</button>
+        <button class="chip" data-filter="nature" aria-pressed="false">Nature</button>
+      </div>
+
+      <ul id="placeList" class="place-list" aria-live="polite"></ul>
+    </section>
+
+    <section id="planner" class="section planner">
+      <div class="planner-form">
+        <h2>Quick trip planner</h2>
+        <p class="section-note">Choose how many days you have and what you enjoy. You get a day-by-day outline you can refine with the AI guide.</p>
+
+        <label for="days">Days</label>
+        <input id="days" type="number" min="1" max="10" value="4">
+
+        <fieldset>
+          <legend>Interests</legend>
+          <label class="check"><input type="checkbox" name="interest" value="temple" checked> Temples</label>
+          <label class="check"><input type="checkbox" name="interest" value="hill"> Hill stations</label>
+          <label class="check"><input type="checkbox" name="interest" value="beach" checked> Beaches</label>
+          <label class="check"><input type="checkbox" name="interest" value="nature"> Nature</label>
+        </fieldset>
+
+        <button id="planBtn" class="btn primary" type="button">Build my itinerary</button>
+      </div>
+
+      <div class="planner-result">
+        <ol id="itinerary" class="itinerary" aria-live="polite">
+          <li class="empty">Your itinerary will appear here.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="food" class="section">
+      <h2>What to eat</h2>
+      <dl id="foodList" class="food-list"></dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with Terraform and hosted on Amazon S3. Check opening hours and travel times before you go.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

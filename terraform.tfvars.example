@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars and edit, or leave everything at the defaults.
+aws_region         = "ap-south-1"
+bucket_name_prefix = "tamilnadu-tour-guide"
+environment        = "dev"
